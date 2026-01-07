@@ -1,0 +1,139 @@
+/* eslint-disable react-hooks/set-state-in-effect */
+import { useEffect, useState, useRef } from 'react';
+
+interface Particle {
+  x: number;
+  y: number;
+  speed: number;
+  targetSpeed: number; // new: easing target
+  baseSpeed: number;
+  width: number;
+  height: number;
+  color: string;
+  direction: 'horizontal' | 'vertical';
+}
+
+interface BackgroundVisualProps {
+  boostSignal: number;
+}
+
+const NUM_PARTICLES = 60;
+
+const BackgroundVisual: React.FC<BackgroundVisualProps> = ({ boostSignal }) => {
+  const [particles, setParticles] = useState<Particle[]>([]);
+  const requestRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    const initialParticles: Particle[] = Array.from({
+      length: NUM_PARTICLES,
+    }).map(() => {
+      const direction: 'horizontal' | 'vertical' =
+        Math.random() < 0.5 ? 'horizontal' : 'vertical';
+      const baseSpeed = 0.01 + Math.random() * 0.2;
+      return {
+        x: Math.random() * 100,
+        y: Math.random() * 100,
+        speed: baseSpeed,
+        targetSpeed: baseSpeed,
+        baseSpeed,
+        width: 20 + Math.random() * 60,
+        height: 10 + Math.random() * 30,
+        color: `hsla(${Math.random() * 360}, 20%, 15%, 1)`,
+        direction,
+      };
+    });
+    setParticles(initialParticles);
+  }, []);
+
+  useEffect(() => {
+    let lastTime = performance.now();
+
+    const animate = (time: number) => {
+      const delta = time - lastTime;
+      lastTime = time;
+
+      setParticles((prev) =>
+        prev.map((p) => {
+          // Smooth speed easing
+          const easeFactor = 0.05; // smaller = slower easing
+          const speed = p.speed + (p.targetSpeed - p.speed) * easeFactor;
+
+          let x = p.x;
+          let y = p.y;
+
+          if (p.direction === 'horizontal') {
+            x += speed * delta * 0.01;
+            if (x > 100) x = -10;
+            if (x < -10) x = 100;
+          } else {
+            y += speed * delta * 0.01;
+            if (y > 100) y = -10;
+            if (y < -10) y = 100;
+          }
+
+          return { ...p, x, y, speed };
+        })
+      );
+
+      requestRef.current = requestAnimationFrame(animate);
+    };
+
+    requestRef.current = requestAnimationFrame(animate);
+    return () => {
+      if (requestRef.current !== null) cancelAnimationFrame(requestRef.current);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!boostSignal) return;
+
+    // Set target speed to boosted value
+    setParticles((prev) =>
+      prev.map((p) => ({ ...p, targetSpeed: p.baseSpeed * 30 }))
+    );
+
+    // After 1 second, ease back to normal
+    const timeout = setTimeout(() => {
+      setParticles((prev) =>
+        prev.map((p) => ({ ...p, targetSpeed: p.baseSpeed }))
+      );
+    }, 1000);
+
+    return () => clearTimeout(timeout);
+  }, [boostSignal]);
+
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        width: '120%',
+        height: '120%',
+        top: '-10%',
+        left: '-10%',
+        overflow: 'hidden',
+        pointerEvents: 'none',
+      }}
+    >
+      {particles.map((p, i) => (
+        <div
+          key={i}
+          className='rounded-4xl'
+          style={{
+            position: 'absolute',
+            boxShadow: 'inset 0 0 10px #141414',
+            left: `${p.x}%`,
+            top: `${p.y}%`,
+            width: `${p.width}px`,
+            height: `${p.height}px`,
+            backgroundColor: p.color,
+            borderRadius: '4px',
+            transform: 'translate(-50%, -50%)',
+            willChange: 'transform',
+          }}
+        />
+      ))}
+    </div>
+  );
+};
+
+export default BackgroundVisual;

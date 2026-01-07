@@ -1,0 +1,46 @@
+@import 'tailwindcss';
+
+:root {
+  @apply bg-black text-white;
+}
+
+.element-primary {
+  @apply flex bg-black/50 w-full min-w-[40vw] min-h-[40vh] flex-col border backdrop-blur-lg;
+}
+
+.element-secondary {
+  @apply flex w-full h-full flex-col rounded;
+}
+
+.font-jersey {
+  font-family: var(--font-jersey);
+}
+.font-jersey h1,
+.font-jersey h2,
+.font-jersey p {
+  font-family: var(--font-jersey);
+}
+
+h1 {
+  @apply m-2 p-2 md:text-6xl sm:text-5xl text-4xl w-full max-w-[90%] text-left border-t border-l border-white;
+  font-family: comfortaa;
+}
+/* asd */
+h2 {
+  @apply m-2 p-2 md:text-4xl sm:text-3xl text-2xl w-full max-w-[90%] text-left border-t border-l border-white;
+  font-family: comfortaa;
+}
+
+h3 {
+  @apply m-2 p-2 md:text-2xl sm:text-xl text-lg w-full max-w-[90%] text-left border-t border-l border-white;
+  font-family: comfortaa;
+}
+
+p {
+  @apply px-4 pb-2 text-base;
+  font-family: montserrat;
+}
+
+.toolkitlogo {
+  @apply rounded-full bg-white border w-10 h-10 md:w-16 md:h-16 mb-2;
+}
