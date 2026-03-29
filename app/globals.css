@@ -22,12 +22,12 @@
 }
 
 h1 {
-  @apply m-2 p-2 md:text-6xl sm:text-5xl text-4xl w-full max-w-[90%] text-left border-t border-l border-white;
+  @apply m-2 p-2 md:text-5xl sm:text-4xl text-3xl w-full max-w-[90%] text-left border-t border-l border-white;
   font-family: comfortaa;
 }
 /* asd */
 h2 {
-  @apply m-2 p-2 md:text-4xl sm:text-3xl text-2xl w-full max-w-[90%] text-left border-t border-l border-white;
+  @apply m-2 p-2 md:text-3xl sm:text-2xl text-xl w-full max-w-[90%] text-left border-t border-l border-white;
   font-family: comfortaa;
 }
 
@@ -41,6 +41,116 @@ p {
   font-family: montserrat;
 }
 
+@layer base {
+  ul {
+    @apply space-y-2 p-4 m-0 bg-black/40 rounded-lg border border-neutral-700;
+  }
+
+  ul li {
+    @apply px-3 py-2 rounded-lg border;
+  }
+
+  ul li + li {
+    margin-top: 0.5rem;
+  }
+}
+
 .toolkitlogo {
   @apply rounded-full bg-white border w-10 h-10 md:w-16 md:h-16 mb-2;
 }
+
+/* ========================================
+   DYNAMIC GLOW EFFECT
+   Creates outer glow based on element background color
+   ======================================== */
+
+/* Base glow utility - apply this to any element */
+.glow {
+  --glow-color: currentColor;
+  --glow-blur: 15px;
+  --glow-spread: 2px;
+  --glow-opacity: 0.6;
+  box-shadow: 0 0 var(--glow-blur) var(--glow-spread)
+    rgba(var(--glow-rgb), var(--glow-opacity));
+}
+
+/* Gradient glow - creates directional glow from top-left to bottom-right */
+.glow-gradient {
+  box-shadow: -6px -6px 12px 1px rgba(var(--glow-rgb), 0.8),
+    6px 6px 12px 1px rgba(var(--glow-rgb), 0.5);
+}
+
+/* Gradient glow with custom color stops - use with --glow-rgb and --glow-rgb-light */
+.glow-gradient-custom {
+  box-shadow: -6px -6px 12px 1px rgba(var(--glow-rgb-light), 0.85),
+    6px 6px 12px 1px rgba(var(--glow-rgb), 0.55);
+}
+
+/* Predefined glow colors based on background */
+.glow-white {
+  --glow-rgb: 255, 255, 255;
+}
+
+.glow-black {
+  --glow-rgb: 100, 100, 100;
+}
+
+.glow-blue {
+  --glow-rgb: 59, 130, 246;
+}
+
+.glow-purple {
+  --glow-rgb: 147, 51, 234;
+}
+
+.glow-pink {
+  --glow-rgb: 236, 72, 153;
+}
+
+.glow-red {
+  --glow-rgb: 239, 68, 68;
+}
+
+.glow-green {
+  --glow-rgb: 34, 197, 94;
+}
+
+.glow-cyan {
+  --glow-rgb: 34, 211, 238;
+}
+
+.glow-yellow {
+  --glow-rgb: 250, 204, 21;
+}
+
+.glow-orange {
+  --glow-rgb: 249, 115, 22;
+}
+
+/* Intensity variations */
+.glow-sm {
+  --glow-blur: 10px;
+  --glow-spread: 2px;
+}
+
+.glow-lg {
+  --glow-blur: 30px;
+  --glow-spread: 10px;
+}
+
+.glow-xl {
+  --glow-blur: 40px;
+  --glow-spread: 15px;
+}
+
+/* Opacity variations */
+.glow-subtle {
+  --glow-opacity: 0.3;
+}
+
+.glow-bright {
+  --glow-opacity: 0.8;
+}
+
+/* Custom RGB values - set using inline styles */
+/* Example: style="--glow-rgb: 255, 100, 200" */

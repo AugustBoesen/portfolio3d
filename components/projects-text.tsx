@@ -1,18 +1,19 @@
 export const ProjectsText = () => {
   return (
-    <div className='element-secondary bg-blue-900'>
-      <h1>Projects Text</h1>
+    <div className="element-secondary bg-blue-900 glow-gradient glow-blue">
+      <h1>Other skills</h1>
       <p>
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque
-        ornare vulputate metus quis vestibulum. Donec sollicitudin tortor ac ex
-        sodales, sed finibus neque convallis. Nam id ultricies justo. Morbi ut
-        molestie nisl. Duis orci elit, pulvinar in nibh at, aliquet consectetur
-        lorem. Donec orci enim, eleifend vitae sem at, imperdiet porta nulla.
-        Fusce tortor lacus, tempor ac magna ac, sagittis viverra lacus. Aenean
-        quis justo non ex malesuada pellentesque. Aenean vitae feugiat ante.
-        Vivamus quis gravida lacus. Orci varius natoque penatibus et magnis dis
-        parturient montes, nascetur ridiculus mus. Phasellus quis justo auctor
-        leo convallis dictum.{' '}
+        I have extensive knowledge of project management Google cloud services
+        and how to utilize them to their full capabilities. This includes
+        designing and implementing large data processing pipelines & easy-to-use
+        customizable project tools using Office-like services and using Google
+        Apps Script to automate time-occupying tasks.
+      </p>
+      <p>
+        In addition to project management, I have also studied and done digital
+        marketing and communications. That includes experience managing social
+        media accounts and planning and distributing campaign content across
+        multiple platforms with significant increases in reachability.
       </p>
     </div>
   );
