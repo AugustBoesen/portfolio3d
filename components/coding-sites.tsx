@@ -28,16 +28,19 @@ const itemColors = [
 
 export const CodingSites = () => {
   return (
-    <div className="element-secondary bg-indigo-900 glow glow-purple p-4">
-      <h1>Site showcase</h1>
-      <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3 space-y-0 p-0 bg-transparent border-none [&>li+li]:mt-0">
+    <div className='element-secondary coding-panel min-h-0 overflow-y-auto bg-indigo-900 p-3 glow glow-purple sm:p-4'>
+      <h1 className='section-title mx-auto text-center'>Site showcase</h1>
+      <ul className='mt-3 grid grid-cols-1 gap-2 space-y-0 border-none bg-transparent p-0 sm:grid-cols-2 [&>li+li]:mt-0'>
         {sites.map((site, i) => (
-          <li key={site.host} className={`rounded-lg p-2 ${itemColors[i]}`}>
+          <li
+            key={site.host}
+            className={`min-w-0 break-words rounded-lg p-2 ${itemColors[i]}`}
+          >
             <a
               href={site.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block text-center hover:brightness-125 transition-all"
+              target='_blank'
+              rel='noopener noreferrer'
+              className='block text-center leading-snug transition-all hover:brightness-125'
             >
               {site.host}
             </a>

@@ -22,12 +22,14 @@ interface AnimatedElementProps {
   component: React.ReactNode;
   direction?: 'left' | 'right' | 'top' | 'bottom';
   delay?: number; // new
+  className?: string;
 }
 
 const AnimatedElement: React.FC<AnimatedElementProps> = ({
   component,
   direction = 'left',
   delay = 0, // default no delay
+  className = '',
 }) => {
   const variants = {
     hidden: {
@@ -46,11 +48,11 @@ const AnimatedElement: React.FC<AnimatedElementProps> = ({
   return (
     <motion.div
       variants={variants}
-      initial="hidden"
-      animate="visible"
-      exit="exit"
+      initial='hidden'
+      animate='visible'
+      exit='exit'
       transition={{ duration: 0.3, delay }}
-      className="w-full h-full"
+      className={`w-full min-w-0 h-full ${className}`}
     >
       {component}
     </motion.div>
@@ -76,9 +78,9 @@ const getSetLayout = (setId: number) => {
     case 1:
       return 'flex flex-col lg:flex-row w-4/5 h-4/5 max-w-full max-h-full gap-2';
     case 2:
-      return 'flex flex-col h-4/5 max-w-[80vw] max-h-full gap-2';
+      return 'flex flex-col lg:h-[calc(100dvh-10rem)] lg:min-h-0 max-w-[80vw] max-h-full gap-2';
     case 3:
-      return 'flex flex-col lg:flex-row-reverse w-4/5 max-w-full max-h-full gap-2';
+      return 'flex h-[calc(100dvh-10rem)] min-h-0 flex-col lg:flex-row-reverse w-[min(92vw,80rem)] max-w-full min-w-0 gap-2';
     default:
       return 'flex flex-col w-4/5 h-1/5 max-w-full max-h-full';
   }
@@ -91,13 +93,11 @@ const getChildClasses = (setId: number, index: number) => {
         ? 'w-full h-full'
         : 'w-full lg:h-1/2 h-auto flex flex-col gap-2';
     case 2:
-      if (index === 0)
-        return 'w-full lg:flex-grow-[2] flex-shrink-0 flex-basis-0';
-      return 'w-full lg:flex-grow flex-shrink-0 flex-basis-0';
+      return 'h-full min-h-0 w-full';
     case 3:
       return index === 0
-        ? 'w-full h-full'
-        : 'w-full lg:h-1/2 h-auto flex flex-col gap-2';
+        ? 'h-full w-full min-h-0 min-w-0 lg:flex-1'
+        : 'flex w-full min-w-0 flex-col gap-2 lg:min-h-0 lg:w-auto lg:flex-1 lg:overflow-hidden';
     default:
       return 'w-full h-min';
   }
@@ -165,34 +165,34 @@ const Home: React.FC = () => {
   };
 
   return (
-    <div className="relative w-screen h-screen overflow-x-hidden">
+    <div className='relative w-screen h-screen overflow-x-hidden'>
       {/* Background */}
       <Image
         src={'/starsky.jpg'}
-        alt="starsky"
+        alt='starsky'
         fill
-        className=" -z-50 opacity-8 blur"
+        className=' -z-50 opacity-8 blur'
       />
       <CallingCard
         open={isCallingCardOpen}
         onOpenChange={setIsCallingCardOpen}
       />
-      <div className="-top-[50%] -left-[50%] w-[200%] h-[200%] scale[2.75] fixed inset-0 blur-md scale-50">
+      <div className='-top-[50%] -left-[50%] w-[200%] h-[200%] scale[2.75] fixed inset-0 blur-md scale-50'>
         <BackgroundVisual navTarget={navTarget} />
       </div>
-      <div className="-top-[50%] -left-[50%] w-[200%] h-[200%] scale-[2.75] fixed inset-0 blur-xs">
+      <div className='-top-[50%] -left-[50%] w-[200%] h-[200%] scale-[2.75] fixed inset-0 blur-xs'>
         <BackgroundVisual navTarget={navTarget} />
       </div>
 
       {/* Buttons */}
-      <div className="fixed inset-0 z-40 pointer-events-none">
+      <div className='fixed inset-0 z-40 pointer-events-none'>
         {/* Music Button — right-pointing arrow, anchored left */}
         <AnimatePresence>
           {activeSet !== 1 && (
             <motion.button
-              key="music"
+              key='music'
               onClick={() => handleButtonClick(1)}
-              className="pointer-events-auto absolute top-5 left-5 sm:top-1/2 sm:left-5 sm:transform sm:-translate-y-1/2 bg-black/5 text-white font-semibold tracking-wide text-xs sm:text-base pl-6 pr-2 py-1.5 sm:pl-9 sm:pr-4 sm:py-3 whitespace-nowrap outline-none [clip-path:polygon(0%_50%,20%_0%,100%_0%,100%_100%,20%_100%)] [filter:drop-shadow(0_0_1px_rgb(59,130,246))_drop-shadow(0_0_1px_rgb(59,130,246))_drop-shadow(0_0_8px_rgba(59,130,246,0.8))] hover:[filter:drop-shadow(0_0_2px_rgb(59,130,246))_drop-shadow(0_0_2px_rgb(59,130,246))_drop-shadow(0_0_16px_rgb(59,130,246))] hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer"
+              className='pointer-events-auto absolute top-5 left-5 sm:top-1/2 sm:left-5 sm:transform sm:-translate-y-1/2 bg-black/5 text-white font-semibold tracking-wide text-xs sm:text-base pl-6 pr-2 py-1.5 sm:pl-9 sm:pr-4 sm:py-3 whitespace-nowrap outline-none [clip-path:polygon(0%_50%,20%_0%,100%_0%,100%_100%,20%_100%)] [filter:drop-shadow(0_0_1px_rgb(59,130,246))_drop-shadow(0_0_1px_rgb(59,130,246))_drop-shadow(0_0_8px_rgba(59,130,246,0.8))] hover:[filter:drop-shadow(0_0_2px_rgb(59,130,246))_drop-shadow(0_0_2px_rgb(59,130,246))_drop-shadow(0_0_16px_rgb(59,130,246))] hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer'
               initial={{ x: -100, y: 0, scale: 0.3 }}
               animate={{ x: 0, y: 0, scale: 1 }}
               exit={{ x: -150, scale: 0.3, opacity: 0 }}
@@ -207,9 +207,9 @@ const Home: React.FC = () => {
         <AnimatePresence>
           {activeSet !== 2 && (
             <motion.button
-              key="projects"
+              key='projects'
               onClick={() => handleButtonClick(2)}
-              className="pointer-events-auto absolute top-3 left-1/2 transform -translate-x-1/2 bg-black/5 text-white font-semibold tracking-wide text-xs sm:text-base px-4 py-[10.5px] sm:px-6 sm:py-3 whitespace-nowrap outline-none [clip-path:polygon(50%_0%,100%_35%,100%_100%,0%_100%,0%_35%)] [filter:drop-shadow(0_0_1px_rgb(34,197,94))_drop-shadow(0_0_1px_rgb(34,197,94))_drop-shadow(0_0_8px_rgba(34,197,94,0.8))] hover:[filter:drop-shadow(0_0_2px_rgb(34,197,94))_drop-shadow(0_0_2px_rgb(34,197,94))_drop-shadow(0_0_16px_rgb(34,197,94))] hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer"
+              className='pointer-events-auto absolute top-3 left-1/2 transform -translate-x-1/2 bg-black/5 text-white font-semibold tracking-wide text-xs sm:text-base px-4 py-[10.5px] sm:px-6 sm:py-3 whitespace-nowrap outline-none [clip-path:polygon(50%_0%,100%_35%,100%_100%,0%_100%,0%_35%)] [filter:drop-shadow(0_0_1px_rgb(34,197,94))_drop-shadow(0_0_1px_rgb(34,197,94))_drop-shadow(0_0_8px_rgba(34,197,94,0.8))] hover:[filter:drop-shadow(0_0_2px_rgb(34,197,94))_drop-shadow(0_0_2px_rgb(34,197,94))_drop-shadow(0_0_16px_rgb(34,197,94))] hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer'
               initial={{ y: -100, scale: 0.3 }}
               animate={{ y: 0, scale: 1 }}
               exit={{ y: -150, scale: 0.3, opacity: 0 }}
@@ -224,9 +224,9 @@ const Home: React.FC = () => {
         <AnimatePresence>
           {activeSet !== 3 && (
             <motion.button
-              key="coding"
+              key='coding'
               onClick={() => handleButtonClick(3)}
-              className="pointer-events-auto absolute top-5 right-5 sm:top-1/2 sm:right-5 sm:transform sm:-translate-y-1/2 bg-black/5 text-white font-semibold tracking-wide text-xs sm:text-base pl-2 pr-6 py-1.5 sm:pl-4 sm:pr-9 sm:py-3 whitespace-nowrap outline-none [clip-path:polygon(0%_0%,80%_0%,100%_50%,80%_100%,0%_100%)] [filter:drop-shadow(0_0_1px_rgb(239,68,68))_drop-shadow(0_0_1px_rgb(239,68,68))_drop-shadow(0_0_8px_rgba(239,68,68,0.8))] hover:[filter:drop-shadow(0_0_2px_rgb(239,68,68))_drop-shadow(0_0_2px_rgb(239,68,68))_drop-shadow(0_0_16px_rgb(239,68,68))] hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer"
+              className='pointer-events-auto absolute top-5 right-5 sm:top-1/2 sm:right-5 sm:transform sm:-translate-y-1/2 bg-black/5 text-white font-semibold tracking-wide text-xs sm:text-base pl-2 pr-6 py-1.5 sm:pl-4 sm:pr-9 sm:py-3 whitespace-nowrap outline-none [clip-path:polygon(0%_0%,80%_0%,100%_50%,80%_100%,0%_100%)] [filter:drop-shadow(0_0_1px_rgb(239,68,68))_drop-shadow(0_0_1px_rgb(239,68,68))_drop-shadow(0_0_8px_rgba(239,68,68,0.8))] hover:[filter:drop-shadow(0_0_2px_rgb(239,68,68))_drop-shadow(0_0_2px_rgb(239,68,68))_drop-shadow(0_0_16px_rgb(239,68,68))] hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer'
               initial={{ x: 100, y: 0, scale: 0.3 }}
               animate={{ x: 0, y: 0, scale: 1 }}
               exit={{ x: 150, scale: 0.3, opacity: 0 }}
@@ -241,9 +241,9 @@ const Home: React.FC = () => {
         <AnimatePresence>
           {activeSet !== null && (
             <motion.button
-              key="return"
+              key='return'
               onClick={() => setActiveSet(null)}
-              className="pointer-events-auto absolute bottom-5 left-1/2 transform -translate-x-1/2 bg-black/50 text-white font-semibold tracking-wide text-xs sm:text-base px-4 py-1.5 sm:px-6 sm:py-3 rounded whitespace-nowrap outline-none [filter:drop-shadow(0_0_1px_rgb(148,163,184))_drop-shadow(0_0_1px_rgb(148,163,184))_drop-shadow(0_0_8px_rgba(148,163,184,0.5))] hover:[filter:drop-shadow(0_0_2px_rgb(148,163,184))_drop-shadow(0_0_2px_rgb(148,163,184))_drop-shadow(0_0_16px_rgb(148,163,184))] hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer"
+              className='pointer-events-auto absolute bottom-5 left-1/2 transform -translate-x-1/2 bg-black/50 text-white font-semibold tracking-wide text-xs sm:text-base px-4 py-1.5 sm:px-6 sm:py-3 rounded whitespace-nowrap outline-none [filter:drop-shadow(0_0_1px_rgb(148,163,184))_drop-shadow(0_0_1px_rgb(148,163,184))_drop-shadow(0_0_8px_rgba(148,163,184,0.5))] hover:[filter:drop-shadow(0_0_2px_rgb(148,163,184))_drop-shadow(0_0_2px_rgb(148,163,184))_drop-shadow(0_0_16px_rgb(148,163,184))] hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer'
               initial={{ y: 100, scale: 0.3 }}
               animate={{ y: 0, scale: 1 }}
               exit={{ y: 150, scale: 0.3, opacity: 0 }}
@@ -256,11 +256,17 @@ const Home: React.FC = () => {
       </div>
 
       {/* Animated Elements Container */}
-      <div className="absolute inset-0 flex justify-center items-center overflow-y-auto">
-        <AnimatePresence mode="wait">
+      <div
+        className={`absolute inset-0 flex justify-center overflow-y-auto ${
+          activeSet === 3
+            ? 'items-start py-20 sm:items-center sm:py-12'
+            : 'items-center'
+        }`}
+      >
+        <AnimatePresence mode='wait'>
           {activeSet === null && (
             <motion.div
-              key="index"
+              key='index'
               initial={
                 firstLoad
                   ? { scale: 0.9, opacity: 0 } // first-time animation
@@ -269,7 +275,7 @@ const Home: React.FC = () => {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
               transition={{ duration: firstLoad ? 1 : 0.2 }}
-              className="flex justify-center items-center w-full h-full"
+              className='flex justify-center items-center w-full h-full'
             >
               <IndexText
                 onLearnMore={() => setIsCallingCardOpen(true)}
@@ -291,8 +297,17 @@ const Home: React.FC = () => {
             >
               {/* Top element */}
               <AnimatedElement
+                className={
+                  activeSet === 3
+                    ? 'lg:min-h-0 lg:flex-1'
+                    : activeSet === 2
+                      ? 'lg:min-h-0 lg:flex-[1.2] lg:basis-0'
+                      : ''
+                }
                 component={
-                  <div className={`${getChildClasses(activeSet, 0)} flex`}>
+                  <div
+                    className={`${getChildClasses(activeSet, 0)} flex lg:min-h-0`}
+                  >
                     {elementsData[activeSet][0].component}
                   </div>
                 }
@@ -301,12 +316,13 @@ const Home: React.FC = () => {
 
               {/* Bottom row (Set 2) */}
               {activeSet === 2 && (
-                <div className="flex flex-col lg:flex-row w-full gap-2 pb-6 lg:pb-0">
+                <div className='flex min-h-0 w-full flex-col gap-2 pb-6 lg:flex-1 lg:basis-0 lg:flex-row lg:overflow-hidden lg:pb-0'>
                   {elementsData[2].slice(1).map((el, idx) => (
                     <AnimatedElement
                       key={idx + 1}
+                      className='min-h-0 lg:flex-1 lg:basis-0'
                       component={
-                        <div className="w-full lg:w-full h-full flex">
+                        <div className='flex h-full min-h-0 w-full'>
                           {el.component}
                         </div>
                       }
@@ -319,12 +335,27 @@ const Home: React.FC = () => {
 
               {/* For Sets 1 and 3 */}
               {activeSet !== 2 && (
-                <div className="flex flex-col lg:flex-col w-full gap-2 pb-6 lg:pb-0">
+                <div
+                  className={
+                    activeSet === 3
+                      ? 'flex w-full min-w-0 flex-col gap-2 pb-6 lg:h-full lg:min-h-0 lg:flex-1 lg:overflow-hidden lg:pb-0'
+                      : 'flex flex-col lg:flex-col w-full gap-2 pb-6 lg:pb-0'
+                  }
+                >
                   {elementsData[activeSet as 1 | 3].slice(1).map((el, idx) => (
                     <AnimatedElement
                       key={idx + 1}
+                      className={activeSet === 3 ? 'lg:min-h-0 lg:flex-1' : ''}
                       component={
-                        <div className="w-full h-full flex">{el.component}</div>
+                        <div
+                          className={
+                            activeSet === 3
+                              ? 'flex w-full min-w-0 lg:h-full lg:min-h-0 lg:flex-1'
+                              : 'w-full h-full flex'
+                          }
+                        >
+                          {el.component}
+                        </div>
                       }
                       direction={el.direction}
                       delay={(idx + 1) * 0.1}

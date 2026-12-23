@@ -52,37 +52,36 @@ const renderToolkitLogos = (logos: ToolkitLogo[]) => {
   return logos.map((logo, index) => (
     <div
       key={index}
-      className="w-full flex flex-col items-center justify-center"
+      className='flex min-w-0 flex-col items-center justify-center'
     >
-      <div className="flex items-center gap-3 w-full overflow-hidden self-center hover:scale-110 transition-transform duration-200">
+      <div className='flex w-full items-center justify-center transition-transform duration-200 hover:scale-110'>
         {/* Toolkit logo */}
         <Image
           src={logo.src}
           alt={logo.alt}
-          className="toolkitlogo"
+          className='toolkitlogo'
           width={100}
           height={100}
-          style={{ margin: 'auto' }}
         />
       </div>
 
       {/* Toolkit name */}
-      <span className="w-full text-center shrink-0 font-medium hidden md:inline-block">
+      <span className='w-full shrink-0 text-center text-xs font-medium sm:text-sm'>
         {logo.description}
       </span>
     </div>
   ));
 };
 const SkillBar = ({ name, level }: SkillBarProps) => (
-  <li className="flex items-center gap-3 w-full overflow-hidden">
+  <li className='flex w-full min-w-0 items-center gap-2 overflow-hidden sm:gap-3'>
     {/* Skill name */}
-    <span className=" ml-4 w-14 shrink-0 font-medium">{name}</span>
+    <span className='w-20 shrink-0 text-sm font-medium sm:w-24'>{name}</span>
 
     {/* XP bar wrapper */}
-    <div className="flex-1 min-w-0">
+    <div className='flex-1 min-w-0'>
       {/* Bar with reserved empty space on the right */}
-      <div className="max-w-[90%]">
-        <div className="flex w-full overflow-hidden">
+      <div className='max-w-[90%] flex-1 min-w-0'>
+        <div className='flex w-full overflow-hidden'>
           {Array.from({ length: 10 }).map((_, i) => (
             <div
               key={i}
@@ -106,23 +105,24 @@ const SkillBar = ({ name, level }: SkillBarProps) => (
 
 export const CodingSkills = () => {
   return (
-    <div className="element-primary font-jersey mt-18 md:mt-0 glow glow-cyan">
-      <h1>Experience</h1>
-      <div className="flex flex-row justify-evenly">
-        {' '}
-        <p>Level: {experience} years</p>{' '}
+    <div className='element-primary coding-panel font-jersey box-border h-full min-h-0 items-center gap-2 overflow-y-auto p-3 glow glow-cyan sm:gap-3 sm:p-5'>
+      <h1 className='section-title mx-auto text-center'>Experience</h1>
+      <div className='flex w-full flex-col items-center justify-center gap-1 text-center sm:flex-row sm:gap-4'>
+        <p>Level: {experience} years</p>
         <p>Bachelor&apos;s Degree, Business Information Technology</p>
       </div>
-      <ul className="space-y-4 w-full max-w-xl ">
-        <SkillBar name="UI / UX" level={10} />
-        <SkillBar name="Frontend" level={8} />
-        <SkillBar name="Backend" level={4} />
-        <div className="ml-4">
+      <ul className='w-full max-w-xl space-y-4'>
+        <SkillBar name='UI / UX' level={10} />
+        <SkillBar name='Frontend' level={8} />
+        <SkillBar name='Backend' level={4} />
+        <div className='px-2 text-center text-sm sm:text-base'>
           <i>PERKS: master of design, software architect</i>
         </div>
       </ul>
-      <h1>Tools I&apos;m most familiar with</h1>
-      <div className="w-full grid grid-cols-4 gap-6 justify-items-center grow pb-6 md:pb-4">
+      <h1 className='section-title mx-auto text-center'>
+        Tools I&apos;m most familiar with
+      </h1>
+      <div className='grid w-full grow grid-cols-3 justify-items-center gap-2 pb-4 sm:grid-cols-4 sm:gap-4 sm:pb-6'>
         {renderToolkitLogos(toolkits)}
       </div>
     </div>

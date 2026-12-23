@@ -39,21 +39,21 @@ export const IndexText = ({
 
   return (
     <motion.div
-      className="relative flex flex-col items-center h-[80vh] w-[80vw] gap-4 mb-4 z-0"
+      className='relative z-0 mb-4 flex h-[80vh] w-[min(80vw,72rem)] flex-col items-center gap-4 overflow-y-auto px-2 sm:px-4'
       variants={containerVariants}
-      initial="hidden"
-      animate="visible"
+      initial='hidden'
+      animate='visible'
     >
       <motion.h1
         variants={childVariants}
-        className="z-50 border-none text-center! m-0! p-0!"
+        className='home-title z-50 m-0! w-full max-w-none! border-none p-0! text-center!'
       >
         {greeting || 'Hello'}
       </motion.h1>
-      <div className="flex md:flex-row flex-col-reverse justify-center items-center">
-        <div className="md:w-1/2 w-full items-start justify-start text-center">
-          <motion.p variants={childVariants}>
-            I am <b>Severi</b>, a {getAge()} years old savonian fellow with a
+      <div className='flex w-full flex-col-reverse items-center justify-center gap-3 md:flex-row md:gap-8'>
+        <div className='w-full max-w-2xl text-center md:w-1/2 md:text-left'>
+          <motion.p variants={childVariants} className='text-lg sm:text-xl'>
+            I am <b>Severi</b>, a {getAge()}-year-old Savonian with a
             <b> passion to create.</b>
           </motion.p>
           <motion.p variants={childVariants}>
@@ -68,7 +68,7 @@ export const IndexText = ({
           </motion.p>
           {showLearnMore && (
             <button
-              className="bg-black border h-min border-fuchsia-200 p-4 w-48 rounded-full mt-4 md:mt-12 font-bold text-white hover:brightness-110 hover:bg-slate-900 hover:w-54 transition-all glow-gradient-custom"
+              className='mt-4 h-min w-48 rounded-full border border-fuchsia-200 bg-black p-4 font-bold text-white transition-all hover:w-54 hover:bg-slate-900 hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fuchsia-200 md:mt-8'
               style={
                 {
                   '--glow-rgb': '0, 140, 153',
@@ -81,20 +81,21 @@ export const IndexText = ({
             </button>
           )}
         </div>
-        <div className="md:h-100 md:w-72 mb-6 w-36 h-54 relative">
+        <div className='md:h-100 md:w-72 mb-6 w-36 h-54 relative'>
           <Image
-            src="/profile.jpg"
-            alt="profile-blur"
+            src='/profile.jpg'
+            alt=''
+            aria-hidden='true'
             width={500}
             height={500}
-            className="absolute inset-0 w-full h-full rounded-bl-full rounded-t-full object-cover blur-2xl z-10"
+            className='absolute inset-0 w-full h-full rounded-bl-full rounded-t-full object-cover blur-2xl z-10'
           />
           <Image
-            src="/profile.jpg"
-            alt="profile"
+            src='/profile.jpg'
+            alt='profile'
             width={500}
             height={500}
-            className="absolute inset-0 w-full h-full rounded-bl-full rounded-t-full object-cover z-20"
+            className='absolute inset-0 w-full h-full rounded-bl-full rounded-t-full object-cover z-20'
           />
         </div>
       </div>

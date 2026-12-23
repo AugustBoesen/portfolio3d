@@ -31,22 +31,22 @@ const CallingCard: FC<CallingCardProps> = ({
       <AnimatePresence>
         {open && (
           <motion.div
-            className="
+            className='
               fixed
               inset-0
               bg-black/40
               backdrop-blur-sm
               z-60
-            "
+            '
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
             onClick={() => setOpen(false)}
           >
-            <div className="w- flex flex-col -mt-48 h-screen text-center justify-center items-center">
-              <p className="text-2xl! font-bold">Email me.</p>
-              <p className="">Click outside the card to return</p>
+            <div className='w- flex flex-col -mt-48 h-screen text-center justify-center items-center'>
+              <p className='text-2xl! font-bold'>Email me.</p>
+              <p className=''>Click outside the card to return</p>
             </div>
           </motion.div>
         )}
@@ -55,9 +55,9 @@ const CallingCard: FC<CallingCardProps> = ({
       {/* Card */}
       <motion.div
         onClick={() => setOpen((prev) => !prev)}
-        role="button"
+        role='button'
         aria-expanded={open}
-        className="fixed bottom-0 right-0 cursor-pointer bg-[#f6f2e8] border-2 border-dashed border-black/30 rounded-xl shadow-2xl w-96 h-42 max-w-screen z-60 overflow-hidden"
+        className='fixed bottom-0 right-0 cursor-pointer bg-[#f6f2e8] border-2 border-dashed border-black/30 rounded-xl shadow-2xl w-96 h-42 max-w-screen z-60 overflow-hidden'
         animate={
           open
             ? {
@@ -90,15 +90,15 @@ const CallingCard: FC<CallingCardProps> = ({
       >
         {/* Prevent overlay click-through */}
         <div
-          className="flex gap-5 p-6"
+          className='flex gap-5 p-6'
           onClick={(e) => {
             if (open) e.stopPropagation();
           }}
         >
           <img
-            src="/sb-logo.png"
-            alt="Profile"
-            className="
+            src='/sb-logo.png'
+            alt='Profile'
+            className='
               ml-6
               w-18
               h-18
@@ -107,19 +107,19 @@ const CallingCard: FC<CallingCardProps> = ({
               border-2
               border-black/20
               shrink-0
-            "
+            '
           />
 
-          <div className="text-sm text-neutral-800">
-            <h4 className="mb-2 text-lg font-semibold">Severi Boesen</h4>
-            <p className="-rotate-90 text-xl! -left-9 top-16 absolute opacity-50">
+          <div className='text-sm text-neutral-800'>
+            <h4 className='mb-2 text-lg font-semibold'>Severi Boesen</h4>
+            <p className='-rotate-90 text-xl! -left-9 top-16 absolute opacity-50'>
               Contact
             </p>
-            <p className="mb-2 text-xs! leading-relaxed p-0!">
+            <p className='mb-2 text-xs! leading-relaxed p-0!'>
               Producer | Designer | Developer
             </p>
 
-            <p className="leading-relaxed text-xl! p-0! w-full absolute left-14 top-26 opacity-80">
+            <p className='leading-relaxed text-xl! p-0! w-full absolute left-14 top-26 opacity-80'>
               augustboesen(at)gmail.com
             </p>
           </div>
