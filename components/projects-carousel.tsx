@@ -1,77 +1,64 @@
 import Image from 'next/image';
-import { useState } from 'react';
 import { motion } from 'framer-motion';
+import { Project, projects } from './projects';
 
-type ProjectCard = {
-  title: string;
-  imageUrl: string;
-  summary: string;
+type ProjectsCarouselProps = {
+  activeProject: Project;
+  onProjectChange: (project: Project) => void;
 };
 
-const projects: ProjectCard[] = [
-  {
-    title: 'Event production',
-    imageUrl: '/sotahuuto.jpg',
-    summary:
-      'Building memorable experiences from concept to stage-ready delivery.',
-  },
-  {
-    title: 'Project management',
-    imageUrl: '/projectmanagement.jpg',
-    summary:
-      'Coordinating people, timelines, and scope so ideas are executed with clarity.',
-  },
-  {
-    title: 'Technical production',
-    imageUrl: '/technicalproduction.jpg',
-    summary:
-      'Turning creative plans into stable, scalable technical execution.',
-  },
-];
-
-export const ProjectsCarousel = () => {
-  const [currentIndex, setCurrentIndex] = useState(0);
+export const ProjectsCarousel = ({
+  activeProject,
+  onProjectChange,
+}: ProjectsCarouselProps) => {
+  const currentIndex = Math.max(
+    0,
+    projects.findIndex((project) => project.id === activeProject.id),
+  );
 
   const handleNext = () => {
-    setCurrentIndex((prev) => (prev + 1) % projects.length);
+    onProjectChange(projects[(currentIndex + 1) % projects.length]);
   };
 
   const handlePrev = () => {
-    setCurrentIndex((prev) => (prev - 1 + projects.length) % projects.length);
+    onProjectChange(
+      projects[(currentIndex - 1 + projects.length) % projects.length],
+    );
   };
 
   const getRelativeOffset = (cardIndex: number) => {
-    const rawOffset = cardIndex - currentIndex;
-    if (rawOffset > 1) return rawOffset - projects.length;
-    if (rawOffset < -1) return rawOffset + projects.length;
-    return rawOffset;
+    let offset = cardIndex - currentIndex;
+    if (offset > projects.length / 2) offset -= projects.length;
+    if (offset < -projects.length / 2) offset += projects.length;
+    return offset;
   };
 
-  const orderedCards = projects
+  const visibleCards = projects
     .map((project, index) => ({
       ...project,
       index,
       offset: getRelativeOffset(index),
     }))
+    .filter((project) => Math.abs(project.offset) <= 1)
     .sort((a, b) => a.offset - b.offset);
 
   return (
-    <div className='relative mx-0 flex h-full min-h-[54vh] w-full flex-col overflow-y-auto pt-2 pb-3 sm:pt-3 sm:pb-4 md:min-h-[48vh] lg:mx-10 lg:min-h-0'>
-      <div className='absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_center,rgba(45,212,191,0.14),rgba(0,0,0,0)_66%)]' />
+    <div className='relative mx-0 flex h-auto min-h-0 w-full flex-col overflow-hidden pb-2 pt-2 sm:pt-3 md:h-full md:min-h-0 md:pb-4 lg:mx-10'>
+      <div className='absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_center,rgba(20,184,166,0.12),rgba(0,0,0,0)_66%)]' />
 
       <div className='relative z-10 flex items-center justify-between px-3 md:px-5 pt-3 md:pt-4'>
         <button
-          className='h-9 w-9 md:h-10 md:w-10 rounded-full border border-cyan-300/70 bg-black/50 text-cyan-100 hover:bg-cyan-400/20 transition-colors'
+          className='h-9 w-9 md:h-10 md:w-10 rounded-full border border-teal-300/70 bg-black/50 text-teal-100 hover:bg-teal-400/20 transition-colors'
           onClick={handlePrev}
           aria-label='Previous project'
         >
           &lt;
         </button>
-        <p className='text-cyan-100/85 text-xs md:text-sm tracking-[0.2em] uppercase px-2 text-center'>
+        <p className='text-teal-100/85 text-xs md:text-sm tracking-[0.2em] uppercase px-2 text-center'>
           Project focus
         </p>
         <button
-          className='h-9 w-9 md:h-10 md:w-10 rounded-full border border-cyan-300/70 bg-black/50 text-cyan-100 hover:bg-cyan-400/20 transition-colors'
+          className='h-9 w-9 md:h-10 md:w-10 rounded-full border border-teal-300/70 bg-black/50 text-teal-100 hover:bg-teal-400/20 transition-colors'
           onClick={handleNext}
           aria-label='Next project'
         >
@@ -79,26 +66,26 @@ export const ProjectsCarousel = () => {
         </button>
       </div>
 
-      <div className='relative z-10 h-[58%] sm:h-[62%] md:h-[68%] w-full flex items-center justify-center px-0 md:px-6 overflow-visible'>
+      <div className='relative z-10 flex h-48 w-full items-center justify-center overflow-visible px-0 sm:h-52 md:h-[68%] md:px-6'>
         <div className='w-full max-w-6xl flex items-center justify-center gap-3 sm:gap-4 md:gap-5 overflow-visible'>
-          {orderedCards.map((card) => {
+          {visibleCards.map((card) => {
             const isActive = card.index === currentIndex;
 
             return (
               <motion.button
                 key={card.title}
                 layout
-                onClick={() => setCurrentIndex(card.index)}
+                onClick={() => onProjectChange(projects[card.index])}
                 animate={{
                   scale: isActive ? 1 : 0.84,
                   y: isActive ? 0 : 18,
                   opacity: isActive ? 1 : 0.62,
                 }}
                 transition={{ type: 'spring', stiffness: 250, damping: 24 }}
-                className={`relative overflow-hidden rounded-2xl border text-left shrink-0 h-44 sm:h-52 md:h-60 w-[68vw] sm:w-[48vw] md:w-[31.5%] glow glow-cyan ${
+                className={`relative overflow-hidden rounded-2xl border text-left shrink-0 h-44 sm:h-52 md:h-60 w-[68vw] sm:w-[48vw] md:w-[31.5%] ${
                   isActive
-                    ? 'border-cyan-200/90 shadow-[0_0_34px_rgba(34,211,238,0.42)]'
-                    : 'hidden border-cyan-500/40 shadow-[0_0_22px_rgba(34,211,238,0.2)] md:block'
+                    ? 'border-teal-200/90 shadow-[0_0_28px_rgba(20,184,166,0.28)]'
+                    : 'hidden border-teal-500/40 shadow-[0_0_18px_rgba(20,184,166,0.14)] md:block'
                 }`}
                 aria-label={`Show ${card.title}`}
                 aria-pressed={isActive}
@@ -107,6 +94,7 @@ export const ProjectsCarousel = () => {
                   src={card.imageUrl}
                   alt={card.title}
                   fill
+                  sizes='(min-width: 768px) 32vw, 68vw'
                   className={`object-cover object-center transition-transform duration-500 ${
                     isActive ? 'scale-105' : 'scale-100'
                   }`}
@@ -123,31 +111,20 @@ export const ProjectsCarousel = () => {
         </div>
       </div>
 
-      <motion.div
-        key={projects[currentIndex].title}
-        initial={{ y: 10, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.25 }}
-        className='relative z-10 px-4 md:px-6 pb-2 md:pb-4 min-h-27 sm:min-h-23'
-      >
-        <p className='text-center text-sm md:text-base text-cyan-50/95 leading-relaxed'>
-          {projects[currentIndex].summary}
-        </p>
-        <div className='mt-2 flex justify-center gap-2'>
-          {projects.map((project, index) => (
-            <button
-              key={project.title}
-              onClick={() => setCurrentIndex(index)}
-              aria-label={`Go to ${project.title}`}
-              className={`h-2 rounded-full transition-all ${
-                index === currentIndex
-                  ? 'w-8 bg-cyan-200'
-                  : 'w-2 bg-cyan-500/50 hover:bg-cyan-300/80'
-              }`}
-            />
-          ))}
-        </div>
-      </motion.div>
+      <div className='relative z-10 mt-1 flex flex-wrap justify-center gap-2 px-4 pb-2 md:mt-2 md:pb-4'>
+        {projects.map((project, index) => (
+          <button
+            key={project.title}
+            onClick={() => onProjectChange(projects[index])}
+            aria-label={`Go to ${project.title}`}
+            className={`h-2 rounded-full transition-all ${
+              index === currentIndex
+                ? 'w-8 bg-teal-200'
+                : 'w-2 bg-teal-500/50 hover:bg-teal-300/80'
+            }`}
+          />
+        ))}
+      </div>
     </div>
   );
 };

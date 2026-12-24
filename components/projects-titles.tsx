@@ -1,24 +1,36 @@
-export const ProjectsTitles = () => {
+import { motion } from 'framer-motion';
+import { Project } from './projects';
+
+type ProjectsTitlesProps = {
+  project: Project;
+};
+
+export const ProjectsTitles = ({ project }: ProjectsTitlesProps) => {
   return (
-    <div className='element-secondary min-h-0 overflow-y-auto bg-pink-900 glow glow-purple'>
-      <h1 className='section-title'>Past experience</h1>
-      <ul className='w-full max-w-2xl'>
-        <li className='border-rose-400 bg-rose-900/40 font-semibold leading-snug text-rose-200 transition-colors hover:bg-rose-800/60'>
-          Lead organizer at a major sports event (~700 participants)
-        </li>
-        <li className='border-amber-400 bg-amber-900/40 font-semibold leading-snug text-amber-200 transition-colors hover:bg-amber-800/60'>
-          Communications coordinator
-        </li>
-        <li className='border-emerald-400 bg-emerald-900/40 font-semibold leading-snug text-emerald-200 transition-colors hover:bg-emerald-800/60'>
-          Chairman of the board, nationwide associations
-        </li>
-        <li className='border-sky-400 bg-sky-900/40 font-semibold leading-snug text-sky-200 transition-colors hover:bg-sky-800/60'>
-          UAS Tutoring responsible, guidance & wellbeing advisor
-        </li>
-        <li className='border-fuchsia-400 bg-fuchsia-900/40 font-semibold leading-snug text-fuchsia-200 transition-colors hover:bg-fuchsia-800/60'>
-          Music video production
-        </li>
-      </ul>
+    <div className='element-secondary h-auto! min-h-0 overflow-visible md:h-full! md:overflow-y-auto'>
+      <motion.div
+        key={project.id}
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.2 }}
+      >
+        <h1 className='section-title'>Project details</h1>
+        <dl className='mx-4 mb-4 grid gap-2'>
+          {project.details.map((detail) => (
+            <div
+              key={detail.label}
+              className='grid gap-1 rounded-lg border border-teal-300/30 bg-teal-950/25 px-3 py-2 sm:grid-cols-[6rem_1fr]'
+            >
+              <dt className='text-xs font-semibold uppercase tracking-[0.14em] text-teal-300'>
+                {detail.label}
+              </dt>
+              <dd className='m-0 text-sm font-medium leading-relaxed text-teal-50'>
+                {detail.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </motion.div>
     </div>
   );
 };

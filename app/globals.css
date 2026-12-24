@@ -9,11 +9,118 @@ body {
 }
 
 .element-primary {
-  @apply flex bg-black/50 w-full min-w-[40vw] min-h-[40vh] flex-col border backdrop-blur-lg;
+  @apply flex h-full min-h-0 w-full min-w-0 flex-col;
 }
 
 .element-secondary {
-  @apply flex w-full h-full flex-col rounded;
+  @apply flex h-full min-h-0 w-full flex-col;
+}
+
+.section-shell {
+  --section-rgb: 255 255 255;
+  position: relative;
+  border: 1px solid rgb(var(--section-rgb) / 35%);
+  border-radius: 1.25rem;
+  background: #000;
+  box-shadow:
+    0 0 0 1px rgb(var(--section-rgb) / 8%),
+    0 0 2.25rem rgb(var(--section-rgb) / 18%),
+    inset 0 0 4rem rgb(var(--section-rgb) / 5%);
+  isolation: isolate;
+}
+
+.section-shell::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(
+      circle at 18% 0%,
+      rgb(var(--section-rgb) / 12%),
+      transparent 38%
+    ),
+    radial-gradient(
+      circle at 100% 100%,
+      rgb(var(--section-rgb) / 8%),
+      transparent 42%
+    );
+  content: '';
+  pointer-events: none;
+}
+
+.section-music {
+  --section-rgb: 59 130 246;
+}
+
+.section-projects {
+  --section-rgb: 20 184 166;
+}
+
+.section-coding {
+  --section-rgb: 34 197 94;
+}
+
+.section-shell .section-title {
+  color: rgb(var(--section-rgb));
+  border-bottom-color: rgb(var(--section-rgb) / 25%);
+}
+
+.section-shell .section-title::after {
+  background: linear-gradient(
+    90deg,
+    rgb(var(--section-rgb)),
+    rgb(var(--section-rgb) / 10%)
+  );
+}
+
+.section-region {
+  min-width: 0;
+  min-height: 0;
+}
+
+.section-region + .section-region,
+.section-region > * + * {
+  border-color: rgb(var(--section-rgb) / 18%);
+  border-style: solid;
+}
+
+@media (min-width: 768px) {
+  .section-shell.section-music,
+  .section-shell.section-coding {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .section-shell.section-projects {
+    display: grid;
+    grid-template-rows: minmax(0, 1.2fr) minmax(0, 1fr);
+  }
+
+  .section-shell > .section-region {
+    width: auto;
+    min-width: 0;
+  }
+
+  .section-shell.section-music > .section-region + .section-region,
+  .section-shell.section-coding > .section-region + .section-region {
+    border-left-width: 1px;
+  }
+
+  .section-shell.section-projects > .section-region + .section-region {
+    border-top-width: 1px;
+  }
+
+  .section-region > * + * {
+    border-top-width: 1px;
+  }
+}
+
+@media (max-width: 767px) {
+  .section-region + .section-region,
+  .section-region > * + * {
+    border-top-width: 1px;
+  }
 }
 
 .coding-panel {
