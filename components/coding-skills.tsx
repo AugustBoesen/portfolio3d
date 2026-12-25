@@ -55,7 +55,7 @@ export const CodingSkills = ({
   onToolSelect,
 }: CodingSkillsProps) => {
   return (
-    <div className='element-primary coding-panel font-jersey box-border h-full min-h-0 items-center gap-2 overflow-y-auto p-3 sm:gap-3 sm:p-5'>
+    <div className='element-primary coding-panel font-jersey box-border items-center gap-2 p-3 sm:gap-3 sm:p-5 md:overflow-y-auto'>
       <h1 className='section-title mx-auto text-center'>
         Tools I&apos;m most familiar with
       </h1>

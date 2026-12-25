@@ -39,7 +39,7 @@ export const IndexText = ({
 
   return (
     <motion.div
-      className='relative z-0 mb-4 flex h-[80vh] w-[min(80vw,72rem)] flex-col items-center gap-4 overflow-y-auto px-2 sm:px-4'
+      className='relative z-0 mb-4 flex h-auto w-[min(88vw,72rem)] flex-col items-center gap-4 overflow-visible px-2 py-20 sm:px-4 md:h-[80vh] md:w-[min(80vw,72rem)] md:overflow-y-auto md:py-0'
       variants={containerVariants}
       initial='hidden'
       animate='visible'
@@ -53,7 +53,7 @@ export const IndexText = ({
       <div className='flex w-full flex-col-reverse items-center justify-center gap-3 md:flex-row md:gap-8'>
         <div className='w-full max-w-2xl text-center md:w-1/2 md:text-left'>
           <motion.p variants={childVariants} className='text-lg sm:text-xl'>
-            I am <b>Severi</b>, a {getAge()}-year-old Savonian with a
+            I am <b>Severi</b>, a {getAge()}-year-old savonian with a
             <b> passion to create.</b>
           </motion.p>
           <motion.p variants={childVariants}>

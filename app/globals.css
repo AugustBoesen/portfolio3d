@@ -9,11 +9,11 @@ body {
 }
 
 .element-primary {
-  @apply flex h-full min-h-0 w-full min-w-0 flex-col;
+  @apply flex w-full min-w-0 flex-col md:h-full md:min-h-0;
 }
 
 .element-secondary {
-  @apply flex h-full min-h-0 w-full flex-col;
+  @apply flex w-full flex-col md:h-full md:min-h-0;
 }
 
 .section-shell {

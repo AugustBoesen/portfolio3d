@@ -54,7 +54,7 @@ const AnimatedElement: React.FC<AnimatedElementProps> = ({
       animate='visible'
       exit='exit'
       transition={{ duration: 0.3, delay }}
-      className={`w-full min-w-0 h-full ${className}`}
+      className={`h-auto w-full min-w-0 md:h-full ${className}`}
     >
       {component}
     </motion.div>
@@ -78,11 +78,11 @@ const navMap: Record<
 const getSetLayout = (setId: number) => {
   switch (setId) {
     case 1:
-      return 'section-music flex h-[calc(100dvh-10rem)] min-h-[34rem] w-[min(92vw,76rem)] flex-col overflow-y-auto md:grid md:grid-cols-2 md:overflow-hidden';
+      return 'section-music flex h-auto w-[min(92vw,76rem)] flex-col overflow-visible md:grid md:h-[calc(100dvh-10rem)] md:min-h-[34rem] md:grid-cols-2 md:overflow-hidden';
     case 2:
-      return 'section-projects flex h-[calc(100dvh-10rem)] min-h-[34rem] w-[min(92vw,76rem)] flex-col overflow-y-auto pb-16 md:grid md:grid-rows-[1.2fr_1fr] md:overflow-hidden md:pb-0';
+      return 'section-projects flex h-auto w-[min(92vw,76rem)] flex-col overflow-visible md:grid md:h-[calc(100dvh-10rem)] md:min-h-[34rem] md:grid-rows-[1.2fr_1fr] md:overflow-hidden';
     case 3:
-      return 'section-coding flex h-[calc(100dvh-10rem)] min-h-[34rem] w-[min(92vw,76rem)] flex-col overflow-y-auto md:grid md:grid-cols-2 md:overflow-hidden';
+      return 'section-coding flex h-auto w-[min(92vw,76rem)] flex-col overflow-visible md:grid md:h-[calc(100dvh-10rem)] md:min-h-[34rem] md:grid-cols-2 md:overflow-hidden';
     default:
       return 'flex flex-col w-4/5 h-1/5 max-w-full max-h-full';
   }
@@ -92,14 +92,14 @@ const getChildClasses = (setId: number, index: number) => {
   switch (setId) {
     case 1:
       return index === 0
-        ? 'w-full h-full'
+        ? 'h-auto w-full md:h-full'
         : 'w-full lg:h-1/2 h-auto flex flex-col gap-2';
     case 2:
-      return 'h-full min-h-0 w-full';
+      return 'h-auto w-full min-h-0 md:h-full';
     case 3:
       return index === 0
-        ? 'h-full w-full min-h-0 min-w-0 lg:flex-1'
-        : 'flex w-full min-w-0 flex-col gap-2 lg:min-h-0 lg:w-auto lg:flex-1 lg:overflow-hidden';
+        ? 'h-auto w-full min-h-0 min-w-0 md:h-full lg:flex-1'
+        : 'flex h-auto w-full min-w-0 flex-col gap-2 md:h-full lg:min-h-0 lg:w-auto lg:flex-1 lg:overflow-hidden';
     default:
       return 'w-full h-min';
   }
@@ -196,7 +196,7 @@ const Home: React.FC = () => {
   };
 
   return (
-    <div className='relative w-screen h-screen overflow-x-hidden'>
+    <div className='relative min-h-dvh w-screen overflow-x-hidden md:h-screen'>
       {/* Background */}
       <Image
         src={'/starsky.jpg'}
@@ -288,7 +288,7 @@ const Home: React.FC = () => {
 
       {/* Animated Elements Container */}
       <div
-        className={`absolute inset-0 flex justify-center overflow-y-auto ${
+        className={`relative flex min-h-dvh justify-center md:absolute md:inset-0 md:overflow-y-auto ${
           activeSet !== null
             ? 'items-start py-20 md:items-center md:py-8'
             : 'items-center'
@@ -306,7 +306,7 @@ const Home: React.FC = () => {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
               transition={{ duration: firstLoad ? 1 : 0.2 }}
-              className='flex justify-center items-center w-full h-full'
+              className='flex min-h-dvh w-full items-center justify-center md:h-full md:min-h-0'
             >
               <IndexText
                 onLearnMore={() => setIsCallingCardOpen(true)}

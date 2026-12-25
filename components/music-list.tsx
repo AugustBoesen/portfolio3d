@@ -7,6 +7,7 @@ const videos = [
   { title: 'Classic', id: 'fsqnk1I7fLw' },
   { title: 'Latin', id: 'iMUtgreTtKI' },
   { title: 'Acapella', id: 'Q1OnFasysx8' },
+  { title: 'Cinematic', id: 'KW-KKvmCBh0?si=rF0_W7biVyt1ioJQ' },
   { title: 'Folk', id: '-HwajWZidos' },
   { title: 'EDM', id: 'ri-rpTDbnnU' },
 ] as const;
