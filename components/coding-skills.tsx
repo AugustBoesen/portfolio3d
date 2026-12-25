@@ -1,70 +1,66 @@
 import Image from 'next/image';
+import { toolkits } from './coding-tools';
+import type { CodingToolId, ToolkitLogo } from './coding-tools';
 
-interface ToolkitLogo {
-  src: string;
-  alt: string;
-  description: string;
-}
-
-const toolkits: ToolkitLogo[] = [
-  { src: '/toolkit-icons/html.png', alt: 'HTML', description: 'HTML' },
-  { src: '/toolkit-icons/css.png', alt: 'CSS', description: 'CSS' },
-  {
-    src: '/toolkit-icons/typescript.png',
-    alt: 'TypeScript',
-    description: 'TypeScript',
-  },
-  { src: '/toolkit-icons/svelte.png', alt: 'Svelte', description: 'Svelte' },
-  { src: '/toolkit-icons/angular.png', alt: 'Angular', description: 'Angular' },
-  { src: '/toolkit-icons/react.png', alt: 'React', description: 'React' },
-  { src: '/toolkit-icons/figma.png', alt: 'Figma', description: 'Figma' },
-  { src: '/toolkit-icons/netlify.png', alt: 'Netlify', description: 'Netlify' },
-  { src: '/toolkit-icons/aws.png', alt: 'AWS', description: 'AWS' },
-  {
-    src: '/toolkit-icons/framermotion.png',
-    alt: 'FramerMotion',
-    description: 'FramerMotion',
-  },
-  { src: '/toolkit-icons/godot.png', alt: 'Godot', description: 'Godot' },
-  {
-    src: '/toolkit-icons/wordpress.png',
-    alt: 'WordPress',
-    description: 'WordPress',
-  },
-];
-
-const renderToolkitLogos = (logos: ToolkitLogo[]) => {
-  return logos.map((logo, index) => (
-    <div
-      key={index}
-      className='flex min-w-0 flex-col items-center justify-center'
-    >
-      <div className='flex w-full items-center justify-center transition-transform duration-200 hover:scale-110'>
-        {/* Toolkit logo */}
-        <Image
-          src={logo.src}
-          alt={logo.alt}
-          className='toolkitlogo'
-          width={100}
-          height={100}
-        />
-      </div>
-
-      {/* Toolkit name */}
-      <span className='w-full shrink-0 text-center text-xs font-medium sm:text-sm'>
-        {logo.description}
-      </span>
-    </div>
-  ));
+type CodingSkillsProps = {
+  selectedTool: CodingToolId;
+  onToolSelect: (tool: CodingToolId) => void;
 };
-export const CodingSkills = () => {
+
+const renderToolkitLogos = (
+  logos: ToolkitLogo[],
+  selectedTool: CodingToolId,
+  onToolSelect: (tool: CodingToolId) => void,
+) => {
+  return logos.map((logo) => {
+    const isSelected = logo.id === selectedTool;
+
+    return (
+      <button
+        key={logo.id}
+        type='button'
+        onClick={() => onToolSelect(logo.id)}
+        aria-pressed={isSelected}
+        aria-label={`Show projects related to ${logo.alt}`}
+        className='group flex min-w-0 cursor-pointer flex-col items-center justify-center rounded-full px-1 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300'
+      >
+        <span
+          className={`flex items-center justify-center rounded-full border-2 p-1 transition-all duration-200 ${
+            isSelected
+              ? 'border-emerald-400 bg-emerald-400/10 shadow-[0_0_18px_rgba(34,197,94,0.45)]'
+              : 'border-transparent group-hover:border-emerald-400/35'
+          }`}
+        >
+          <Image
+            src={logo.src}
+            alt={logo.alt}
+            className={`toolkitlogo transition-transform duration-200 ${
+              isSelected ? 'scale-100' : 'group-hover:scale-110'
+            }`}
+            width={100}
+            height={100}
+          />
+        </span>
+
+        <span className='w-full shrink-0 text-center text-xs font-medium sm:text-sm'>
+          {logo.description}
+        </span>
+      </button>
+    );
+  });
+};
+
+export const CodingSkills = ({
+  selectedTool,
+  onToolSelect,
+}: CodingSkillsProps) => {
   return (
     <div className='element-primary coding-panel font-jersey box-border h-full min-h-0 items-center gap-2 overflow-y-auto p-3 sm:gap-3 sm:p-5'>
       <h1 className='section-title mx-auto text-center'>
         Tools I&apos;m most familiar with
       </h1>
       <div className='grid w-full grow grid-cols-3 justify-items-center gap-2 pb-4 sm:grid-cols-4 sm:gap-4 sm:pb-6'>
-        {renderToolkitLogos(toolkits)}
+        {renderToolkitLogos(toolkits, selectedTool, onToolSelect)}
       </div>
     </div>
   );

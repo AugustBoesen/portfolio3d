@@ -15,7 +15,7 @@ export const ProjectsText = ({ project }: ProjectsTextProps) => {
         transition={{ duration: 0.2 }}
         className='flex min-h-0 flex-1 flex-col'
       >
-        <h1 className='section-title'>{project.title}</h1>
+        <h1 className='section-title'>Summary</h1>
         {project.description.map((paragraph) => (
           <p key={paragraph} className='max-w-prose'>
             {paragraph}

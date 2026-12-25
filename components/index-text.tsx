@@ -58,8 +58,9 @@ export const IndexText = ({
           </motion.p>
           <motion.p variants={childVariants}>
             <b>Welcome to my portfolio website</b>. Use the buttons or arrow
-            keys to navigate around categorized sections: music, coding &
-            projects.
+            keys to navigate around categorized sections. Music and coding
+            introduce my professional qualifications while projects showcase
+            things I&apos;ve done.
           </motion.p>
           <motion.p variants={childVariants}>
             <b>You can find my contacts</b> from the bottom right. I will gladly
@@ -83,19 +84,19 @@ export const IndexText = ({
         </div>
         <div className='md:h-100 md:w-72 mb-6 w-36 h-54 relative'>
           <Image
-            src='/profile.jpg'
+            src='/profile2.jpg'
             alt=''
             aria-hidden='true'
             width={500}
             height={500}
-            className='absolute inset-0 w-full h-full rounded-bl-full rounded-t-full object-cover blur-2xl z-10'
+            className='absolute inset-0 w-full h-full rounded-br-full rounded-t-full object-cover object-[49%_center] blur-2xl z-10'
           />
           <Image
-            src='/profile.jpg'
+            src='/profile2.jpg'
             alt='profile'
             width={500}
             height={500}
-            className='absolute inset-0 w-full h-full rounded-bl-full rounded-t-full object-cover z-20'
+            className='absolute inset-0 w-full h-full rounded-br-full rounded-t-full object-cover object-[49%_center] z-20'
           />
         </div>
       </div>

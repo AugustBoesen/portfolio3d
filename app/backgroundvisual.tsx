@@ -6,7 +6,6 @@ interface Particle {
   x: number;
   y: number;
   speed: number;
-  baseSpeed: number;
   width: number;
   height: number;
   color: string;
@@ -24,42 +23,36 @@ const WORLD_SHIFT = 20;
 const EASE = 0.05;
 
 const BackgroundVisual: React.FC<BackgroundVisualProps> = ({ navTarget }) => {
-  const [offset, setOffset] = useState({ x: 0, y: 0 });
-
+  const offset = useRef({ x: 0, y: 0 });
   const targetOffset = useRef({ x: 0, y: 0 });
   const rafRef = useRef<number | null>(null);
+  const particlesRef = useRef<Particle[]>([]);
+  const particleElements = useRef<(HTMLDivElement | null)[]>([]);
 
-  /* ---------- INIT ---------- */
-  // Initialize empty on server and populate on client to avoid
-  // SSR ↔ client hydration mismatches caused by Math.random()/Date, etc.
   const [particles, setParticles] = useState<Particle[]>([]);
 
   useEffect(() => {
-    const created = Array.from({ length: NUM_PARTICLES }).map(() => {
+    const created = Array.from({ length: NUM_PARTICLES }, () => {
       const direction: Particle['direction'] =
         Math.random() < 0.5 ? 'horizontal' : 'vertical';
-
       const baseSpeed = 0.01 + Math.random() * 0.2;
 
       return {
         x: Math.random() * 100,
         y: Math.random() * 100,
         speed: baseSpeed,
-        baseSpeed,
         width: 20 + Math.random() * 60,
         height: 10 + Math.random() * 30,
         color: `hsla(${Math.random() * 360}, 20%, 15%, 1)`,
         direction,
-      } as Particle;
+      };
     });
 
-    setParticles(created);
-    // we only want to create particles once on mount
+    particlesRef.current = created;
+    setParticles(created.map((particle) => ({ ...particle })));
   }, []);
 
-  /* ---------- NAVIGATION ---------- */
   useEffect(() => {
-    // Always return to index first
     targetOffset.current = { x: 0, y: 0 };
 
     const timeout = setTimeout(() => {
@@ -71,7 +64,6 @@ const BackgroundVisual: React.FC<BackgroundVisualProps> = ({ navTarget }) => {
     return () => clearTimeout(timeout);
   }, [navTarget]);
 
-  /* ---------- ANIMATION LOOP ---------- */
   useEffect(() => {
     let last = performance.now();
 
@@ -79,28 +71,26 @@ const BackgroundVisual: React.FC<BackgroundVisualProps> = ({ navTarget }) => {
       const delta = time - last;
       last = time;
 
-      // Ease offset (STATE, not ref)
-      setOffset((prev) => ({
-        x: prev.x + (targetOffset.current.x - prev.x) * EASE,
-        y: prev.y + (targetOffset.current.y - prev.y) * EASE,
-      }));
+      offset.current.x +=
+        (targetOffset.current.x - offset.current.x) * EASE;
+      offset.current.y +=
+        (targetOffset.current.y - offset.current.y) * EASE;
 
-      setParticles((prev) =>
-        prev.map((p) => {
-          let x = p.x;
-          let y = p.y;
+      particlesRef.current.forEach((particle, index) => {
+        if (particle.direction === 'horizontal') {
+          particle.x += particle.speed * delta * 0.01;
+          if (particle.x > 100) particle.x = -10;
+        } else {
+          particle.y += particle.speed * delta * 0.01;
+          if (particle.y > 100) particle.y = -10;
+        }
 
-          if (p.direction === 'horizontal') {
-            x += p.speed * delta * 0.01;
-            if (x > 100) x = -10;
-          } else {
-            y += p.speed * delta * 0.01;
-            if (y > 100) y = -10;
-          }
-
-          return { ...p, x, y };
-        })
-      );
+        const element = particleElements.current[index];
+        if (element) {
+          element.style.left = `${particle.x + offset.current.x}%`;
+          element.style.top = `${particle.y + offset.current.y}%`;
+        }
+      });
 
       rafRef.current = requestAnimationFrame(animate);
     };
@@ -114,19 +104,21 @@ const BackgroundVisual: React.FC<BackgroundVisualProps> = ({ navTarget }) => {
     };
   }, []);
 
-  /* ---------- RENDER ---------- */
   return (
     <div className='absolute inset-0 overflow-hidden pointer-events-none'>
-      {particles.map((p, i) => (
+      {particles.map((particle, index) => (
         <div
-          key={i}
+          key={index}
+          ref={(element) => {
+            particleElements.current[index] = element;
+          }}
           style={{
             position: 'absolute',
-            left: `${p.x + offset.x}%`,
-            top: `${p.y + offset.y}%`,
-            width: p.width,
-            height: p.height,
-            backgroundColor: p.color,
+            left: `${particle.x}%`,
+            top: `${particle.y}%`,
+            width: particle.width,
+            height: particle.height,
+            backgroundColor: particle.color,
             borderRadius: '4px',
             transform: 'translate(-50%, -50%)',
             willChange: 'transform',

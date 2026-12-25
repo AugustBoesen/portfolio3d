@@ -14,7 +14,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: 'event-production',
-    title: 'Sotahuuto',
+    title: 'Large-scale event production',
     imageUrl: '/sotahuuto.jpg',
     learnMoreUrl: 'https://sotahuuto.fi/',
     description: [
@@ -36,7 +36,7 @@ export const projects: Project[] = [
     learnMoreUrl: 'https://www.jamko.fi/en/tutoring/',
     description: [
       'I planned and led the implementation of the tutoring process at university level as student union staff.',
-      'This included university-wide recruitment, training and active guidance including awarding ECTS credits for completing the process.',
+      'This included university-wide recruitment, training and active guidance including granting ECTS credits for completing the process.',
     ],
     highlights: ['Education', 'Team leadership', 'Training'],
     details: [
@@ -48,7 +48,7 @@ export const projects: Project[] = [
   },
   {
     id: 'technical-production',
-    title: 'BLUSH',
+    title: 'Technical production',
     imageUrl: '/technicalproduction.jpg',
     learnMoreUrl: 'https://blush2024.netlify.app/',
     description: [
@@ -63,7 +63,7 @@ export const projects: Project[] = [
       { label: 'Duration', value: '6 months (2023 and 2024)' },
     ],
   },
-    {
+  {
     id: 'music-video-production',
     title: 'Music video production',
     imageUrl: '/jupinarap.jpg',
@@ -78,6 +78,23 @@ export const projects: Project[] = [
       { label: 'Scope', value: 'Around 20 volunteers' },
       { label: 'Team', value: '2 student responsibles' },
       { label: 'Duration', value: '2 months' },
+    ],
+  },
+  {
+    id: 'software-production',
+    title: 'App development',
+    imageUrl: '/packy.png',
+    learnMoreUrl: 'https://jamk-packy.netlify.app/',
+    description: [
+      'I was a part of developing an app for tech stack planning and building as a team school project.',
+      'I planned the application architecture on how the app worked and developed the UI/UX of the app.',
+    ],
+    highlights: ['Web development', 'UI/UX design', 'Team development'],
+    details: [
+      { label: 'Role', value: 'Application architect, UI/UX developer' },
+      { label: 'End product', value: 'A scalable stack builder application' },
+      { label: 'Team', value: '5 developer students' },
+      { label: 'Duration', value: '4 months' },
     ],
   },
 ];

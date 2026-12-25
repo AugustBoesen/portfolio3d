@@ -14,7 +14,7 @@ export const ProjectsTitles = ({ project }: ProjectsTitlesProps) => {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.2 }}
       >
-        <h1 className='section-title'>Project details</h1>
+        <h1 className='section-title'>{project.title}</h1>
         <dl className='mx-4 mb-4 grid gap-2'>
           {project.details.map((detail) => (
             <div

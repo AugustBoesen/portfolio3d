@@ -8,6 +8,7 @@ import BackgroundVisual from './backgroundvisual';
 import { CodingLevels } from '@/components/coding-levels';
 import { CodingText } from '@/components/coding-text';
 import { CodingSkills } from '@/components/coding-skills';
+import type { CodingToolId } from '@/components/coding-tools';
 import { ProjectsText } from '@/components/projects-text';
 import { ProjectsTitles } from '@/components/projects-titles';
 import { ProjectsCarousel } from '@/components/projects-carousel';
@@ -109,6 +110,8 @@ const Home: React.FC = () => {
   const [firstLoad, setFirstLoad] = useState(true);
   const [isCallingCardOpen, setIsCallingCardOpen] = useState(false);
   const [activeProject, setActiveProject] = useState(projects[0]);
+  const [activeCodingTool, setActiveCodingTool] =
+    useState<CodingToolId>('html');
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -157,22 +160,34 @@ const Home: React.FC = () => {
           ),
           direction: 'top',
         },
-        {
-          component: <ProjectsText project={activeProject} />,
-          direction: 'top',
-        },
+
         {
           component: <ProjectsTitles project={activeProject} />,
           direction: 'top',
         },
+        {
+          component: <ProjectsText project={activeProject} />,
+          direction: 'top',
+        },
       ],
       3: [
-        { component: <CodingSkills />, direction: 'right' },
-        { component: <CodingLevels />, direction: 'right' },
+        {
+          component: (
+            <CodingSkills
+              selectedTool={activeCodingTool}
+              onToolSelect={setActiveCodingTool}
+            />
+          ),
+          direction: 'right',
+        },
+        {
+          component: <CodingLevels selectedTool={activeCodingTool} />,
+          direction: 'right',
+        },
         { component: <CodingText />, direction: 'right' },
       ],
     }),
-    [activeProject],
+    [activeCodingTool, activeProject],
   );
 
   const handleButtonClick = (id: number) => {
@@ -187,7 +202,7 @@ const Home: React.FC = () => {
         src={'/starsky.jpg'}
         alt='starsky'
         fill
-        className=' -z-50 opacity-8 blur'
+        className=' -z-50 opacity-12 blur'
       />
       <CallingCard
         open={isCallingCardOpen}

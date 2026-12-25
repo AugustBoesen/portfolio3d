@@ -1,45 +1,52 @@
-const experience = new Date().getFullYear() - 2022;
+import { toolkits } from './coding-tools';
+import type { CodingToolId } from './coding-tools';
+import { codingProjects } from './coding-projects';
 
-type SkillBarProps = {
-  name: string;
-  level: number;
+type CodingLevelsProps = {
+  selectedTool: CodingToolId;
 };
 
-const SkillBar = ({ name, level }: SkillBarProps) => (
-  <li className='flex w-full min-w-0 items-center gap-2 overflow-hidden sm:gap-3'>
-    <span className='w-20 shrink-0 text-sm font-medium sm:w-24'>{name}</span>
-    <div className='min-w-0 flex-1'>
-      <div className='flex w-full overflow-hidden'>
-        {Array.from({ length: 10 }).map((_, index) => (
-          <div
-            key={index}
-            className={`h-4 min-w-0 flex-1 -skew-x-50 border border-zinc-700 ${
-              index > 0 ? '-ml-px' : ''
-            } ${
-              index < level
-                ? 'z-10 border-emerald-600 bg-emerald-500'
-                : 'bg-zinc-800'
-            }`}
-          />
-        ))}
-      </div>
-    </div>
-  </li>
-);
+export const CodingLevels = ({ selectedTool }: CodingLevelsProps) => {
+  const tool = toolkits.find((item) => item.id === selectedTool);
+  const relatedProjects = codingProjects.filter((project) =>
+    project.tools.includes(selectedTool),
+  );
 
-export const CodingLevels = () => {
   return (
     <div className='element-secondary coding-panel font-jersey min-h-0 overflow-y-auto p-3 sm:p-4'>
       <h1 className='section-title mx-auto text-center'>Skill levels</h1>
-      <ul className='mx-auto w-full max-w-xl space-y-4'>
-        <p className='p-0 m-0'>Level: {experience} years</p>
-        <p className='p-0 m-0'>
-          Bachelor&apos;s Degree, Business Information Technology
+
+      <div
+        aria-live='polite'
+        className='mx-auto min-h-0 w-full max-w-xl flex-1 overflow-y-auto p-4 font-mono text-sm leading-relaxed sm:p-5'
+      >
+        <p className='m-0! p-0! font-mono! text-emerald-300'>
+          visitor@portfolio:~${' '}
+          <span className='text-zinc-200'>
+            ls ./projects --tool={tool?.description}
+          </span>
         </p>
-        <SkillBar name='UI / UX' level={10} />
-        <SkillBar name='Frontend' level={8} />
-        <SkillBar name='Backend' level={4} />
-      </ul>
+
+        {relatedProjects.length > 0 ? (
+          <div className='mt-4 flex flex-col items-start gap-2'>
+            {relatedProjects.map((project) => (
+              <a
+                key={project.url}
+                href={project.url}
+                target='_blank'
+                rel='noreferrer'
+                className='text-emerald-200 underline decoration-emerald-500/40 underline-offset-4 hover:text-emerald-100 hover:decoration-emerald-300'
+              >
+                {project.title}
+              </a>
+            ))}
+          </div>
+        ) : (
+          <p className='m-0! p-0! pt-4! font-mono! text-zinc-400'>
+            No links have been added for {tool?.description} yet.
+          </p>
+        )}
+      </div>
     </div>
   );
 };
