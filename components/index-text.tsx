@@ -84,7 +84,7 @@ export const IndexText = ({
         </div>
         <div className='md:h-100 md:w-72 mb-6 w-36 h-54 relative'>
           <Image
-            src='/profile2.jpg'
+            src='/portrait-better.png'
             alt=''
             aria-hidden='true'
             width={500}
@@ -92,7 +92,7 @@ export const IndexText = ({
             className='absolute inset-0 w-full h-full rounded-br-full rounded-t-full object-cover object-[49%_center] blur-2xl z-10'
           />
           <Image
-            src='/profile2.jpg'
+            src='/portrait-better.png'
             alt='profile'
             width={500}
             height={500}
