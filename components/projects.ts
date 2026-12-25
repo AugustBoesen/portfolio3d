@@ -42,7 +42,7 @@ export const projects: Project[] = [
     details: [
       { label: 'Role', value: 'Guidance & wellbeing advisor' },
       { label: 'Scope', value: 'Approximately 150 tutors' },
-      { label: 'Team', value: '2 student responsibles' },
+      { label: 'Team', value: 'Advisor + 2 student responsibles' },
       { label: 'Duration', value: '1 academic term (2026 spring)' },
     ],
   },

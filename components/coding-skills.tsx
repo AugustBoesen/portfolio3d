@@ -25,7 +25,7 @@ const renderToolkitLogos = (
         className='group flex min-w-0 cursor-pointer flex-col items-center justify-center rounded-full px-1 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300'
       >
         <span
-          className={`flex items-center justify-center rounded-full border-2 p-1 transition-all duration-200 ${
+          className={`mb-1 grid size-[3.25rem] shrink-0 place-items-center overflow-hidden rounded-full border-2 sm:mb-2 sm:size-[4.25rem] md:size-[4.75rem] transition-all duration-200 ${
             isSelected
               ? 'border-emerald-400 bg-emerald-400/10 shadow-[0_0_18px_rgba(34,197,94,0.45)]'
               : 'border-transparent group-hover:border-emerald-400/35'
@@ -34,7 +34,7 @@ const renderToolkitLogos = (
           <Image
             src={logo.src}
             alt={logo.alt}
-            className={`toolkitlogo transition-transform duration-200 ${
+            className={`toolkitlogo block transition-transform duration-200 ${
               isSelected ? 'scale-100' : 'group-hover:scale-110'
             }`}
             width={100}

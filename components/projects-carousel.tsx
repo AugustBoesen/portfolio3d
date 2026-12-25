@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import { motion } from 'framer-motion';
+import { useRef, type TouchEvent } from 'react';
 import { Project, projects } from './projects';
 
 type ProjectsCarouselProps = {
@@ -11,6 +12,8 @@ export const ProjectsCarousel = ({
   activeProject,
   onProjectChange,
 }: ProjectsCarouselProps) => {
+  const touchStart = useRef<{ id: number; x: number; y: number } | null>(null);
+  const swiped = useRef(false);
   const currentIndex = Math.max(
     0,
     projects.findIndex((project) => project.id === activeProject.id),
@@ -24,6 +27,36 @@ export const ProjectsCarousel = ({
     onProjectChange(
       projects[(currentIndex - 1 + projects.length) % projects.length],
     );
+  };
+
+  const handleTouchStart = (event: TouchEvent<HTMLDivElement>) => {
+    swiped.current = false;
+    if (event.touches.length !== 1) {
+      touchStart.current = null;
+      return;
+    }
+
+    const touch = event.touches[0];
+    touchStart.current = { id: touch.identifier, x: touch.clientX, y: touch.clientY };
+  };
+
+  const handleTouchEnd = (event: TouchEvent<HTMLDivElement>) => {
+    const start = touchStart.current;
+    touchStart.current = null;
+    if (!start || event.touches.length !== 0) return;
+
+    const touch = Array.from(event.changedTouches).find(
+      (item) => item.identifier === start.id,
+    );
+    if (!touch) return;
+
+    const deltaX = touch.clientX - start.x;
+    const deltaY = touch.clientY - start.y;
+    if (Math.abs(deltaX) < 50 || Math.abs(deltaX) <= Math.abs(deltaY)) return;
+
+    swiped.current = true;
+    if (deltaX < 0) handleNext();
+    else handlePrev();
   };
 
   const getRelativeOffset = (cardIndex: number) => {
@@ -66,7 +99,22 @@ export const ProjectsCarousel = ({
         </button>
       </div>
 
-      <div className='relative z-10 flex h-48 w-full items-center justify-center overflow-visible px-0 sm:h-52 md:h-[68%] md:px-6'>
+      <div
+        className='relative z-10 flex h-48 w-full touch-pan-y touch-pinch-zoom items-center justify-center overflow-visible px-0 sm:h-52 md:h-[68%] md:px-6'
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+        onTouchCancel={() => { touchStart.current = null; }}
+        onClickCapture={(event) => {
+          if (swiped.current && event.detail !== 0) {
+            event.preventDefault();
+            event.stopPropagation();
+            swiped.current = false;
+          }
+        }}
+        onPointerDown={(event) => {
+          if (event.pointerType !== 'touch') swiped.current = false;
+        }}
+      >
         <div className='w-full max-w-6xl flex items-center justify-center gap-3 sm:gap-4 md:gap-5 overflow-visible'>
           {visibleCards.map((card) => {
             const isActive = card.index === currentIndex;
