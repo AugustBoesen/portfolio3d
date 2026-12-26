@@ -2,7 +2,7 @@
 import Image from 'next/image';
 
 import { useEffect, useMemo, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import BackgroundVisual from './backgroundvisual';
 
 import { CodingLevels } from '@/components/coding-levels';
@@ -30,20 +30,25 @@ interface AnimatedElementProps {
 const AnimatedElement: React.FC<AnimatedElementProps> = ({
   component,
   direction = 'left',
-  delay = 0, // default no delay
+  delay = 0,
   className = '',
 }) => {
+  const shouldReduceMotion = useReducedMotion();
+  const offset = shouldReduceMotion ? 0 : 48;
+
   const variants = {
     hidden: {
-      x: direction === 'left' ? -1050 : direction === 'right' ? 1050 : 0,
-      y: direction === 'top' ? -950 : direction === 'bottom' ? 950 : 0,
-      scale: 0.3,
+      opacity: shouldReduceMotion ? 1 : 0,
+      x: direction === 'left' ? -offset : direction === 'right' ? offset : 0,
+      y: direction === 'top' ? -offset : direction === 'bottom' ? offset : 0,
+      scale: shouldReduceMotion ? 1 : 0.97,
     },
-    visible: { x: 0, y: 0, scale: 1 },
+    visible: { opacity: 1, x: 0, y: 0, scale: 1 },
     exit: {
-      x: direction === 'left' ? -1050 : direction === 'right' ? 1050 : 0,
-      y: direction === 'top' ? -1050 : direction === 'bottom' ? 1050 : 0,
-      scale: 0.3,
+      opacity: shouldReduceMotion ? 1 : 0,
+      x: direction === 'left' ? -offset : direction === 'right' ? offset : 0,
+      y: direction === 'top' ? -offset : direction === 'bottom' ? offset : 0,
+      scale: shouldReduceMotion ? 1 : 0.97,
     },
   };
 
@@ -51,9 +56,14 @@ const AnimatedElement: React.FC<AnimatedElementProps> = ({
     <motion.div
       variants={variants}
       initial='hidden'
-      animate='visible'
+      whileInView='visible'
       exit='exit'
-      transition={{ duration: 0.3, delay }}
+      viewport={{ once: true, amount: 0.12, margin: '0px 0px -8% 0px' }}
+      transition={{
+        duration: shouldReduceMotion ? 0 : 0.45,
+        delay: shouldReduceMotion ? 0 : delay,
+        ease: [0.22, 1, 0.36, 1],
+      }}
       className={`h-auto w-full min-w-0 md:h-full ${className}`}
     >
       {component}
